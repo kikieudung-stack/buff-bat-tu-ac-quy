@@ -1,0 +1,81 @@
+local Players = game:GetService("Players")
+local Stats = game:GetService("Stats")
+local PingValue = Stats.Network.ServerStatsItem["Data Ping"]
+local LocalPlayer = Players.LocalPlayer
+
+local armors = {
+    "Cursed-Armor", "Unique-Armor", "Darkness-Armor", "Thunder-Armor",
+    "Diamond-Armor", "Golden-Armor", "Epic-Armor", "Iron-Armor", "Wooden-Armor"
+}
+
+-- Cấu hình siêu mạnh
+local PING_LIMIT = 100000  
+local waitTime = 0.001       -- gần như liên tục
+local MAX_CALLS = math.huge  -- vô hạn buff/s
+local callsThisSecond = 0
+local lastSecond = tick()
+
+-- HUD
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "BuffHUD"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local PingLabel = Instance.new("TextLabel")
+PingLabel.Size = UDim2.new(0, 280, 0, 40)
+PingLabel.Position = UDim2.new(1, -290, 0, 10)
+PingLabel.BackgroundTransparency = 0.3
+PingLabel.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+PingLabel.BorderSizePixel = 0
+PingLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+PingLabel.Font = Enum.Font.SourceSansBold
+PingLabel.TextSize = 18
+PingLabel.TextXAlignment = Enum.TextXAlignment.Right
+PingLabel.Parent = ScreenGui
+
+-- Buff function
+local function buffAll()
+    for _, player in ipairs(Players:GetPlayers()) do
+        local containers = {player:FindFirstChild("Backpack"), player.Character}
+        for _, container in ipairs(containers) do
+            if container then
+                for _, armorName in ipairs(armors) do
+                    local armor = container:FindFirstChild(armorName)
+                    if armor then
+                        local kFolder = armor:FindFirstChild("K")
+                        if kFolder and kFolder:FindFirstChild("Fire") then
+                            -- buff max speed
+                            kFolder.Fire:FireServer()
+                        end
+
+                        -- nhân đôi máu liên tục
+                        local healthVal = armor:FindFirstChild("Health")
+                        if healthVal and typeof(healthVal.Value) == "number" then
+                            if not armor:FindFirstChild("BaseHealth") then
+                                local baseHealth = Instance.new("NumberValue")
+                                baseHealth.Name = "BaseHealth"
+                                baseHealth.Value = healthVal.Value
+                                baseHealth.Parent = armor
+                            end
+                            local baseHealth = armor.BaseHealth.Value
+                            local multiplier = armor:GetAttribute("HealthMultiplier") or 1
+                            multiplier *= 2
+                            armor:SetAttribute("HealthMultiplier", multiplier)
+                            healthVal.Value = baseHealth * multiplier
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+-- Main loop (luôn chạy max tốc)
+while true do
+    local currentPing = tonumber(PingValue:GetValue()) or 0
+    PingLabel.Text = string.format("Ping: %d ms | Buff: MAX", currentPing)
+    PingLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+
+    buffAll()
+    task.wait(waitTime)
+end

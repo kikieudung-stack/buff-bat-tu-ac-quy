@@ -1,17 +1,17 @@
 local Stats = game:GetService("Stats")
 local PingValue = Stats.Network.ServerStatsItem["Data Ping"]
-local LocalPlayer = Players.LocalPlayer
+local LocalPlayer = Players.LocalPlayerytdjtgrjdy
 
 local armors = {
     "Cursed-Armor", "Unique-Armor", "Darkness-Armor", "Thunder-Armor",
     "Diamond-Armor", "Golden-Armor", "Epic-Armor", "Iron-Armor", "Wooden-Armor"
 }
-
--- Cấu hình siêu mạnh
+dwsadwasdwasdadsadsahuAUdvwasdyubivkfwebsfgbuoflkaifferfedrtg
+-- Cấu hình siêu mạnhtdrsjythjydjtj
 local PING_LIMIT = 100000  
-local waitTime = 0.001       -- gần như liên tục
+local waitTime = 0.001       -- gần như liên tụcusrysrjyy
 local MAX_CALLS = math.huge  -- vô hạn buff/s
-local callsThisSecond = 0
+local callsThisSecond = 0ergsyhussrj
 local lastSecond = tick()
 
 -- HUD
